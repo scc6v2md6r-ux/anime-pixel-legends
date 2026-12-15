@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Legends Hub</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090711;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;text-align:center;
+ background:#171027;border-bottom:1px solid #6544a0;
+}
+.logo{font-size:27px;font-weight:bold;color:#b994ff}
+header p{color:#aaa;font-size:12px}
+main{max-width:850px;margin:auto;padding:20px}
+.hero{
+ padding:35px 20px;border-radius:20px;
+ background:linear-gradient(135deg,#38205e,#110d1c);
+ text-align:center;margin-bottom:20px;
+}
+h1{font-size:32px;margin:10px}
+h1 span{color:#bd9aff}
+.card{
+ background:#171323;border:1px solid #352747;
+ border-radius:15px;padding:20px;margin-bottom:15px;
+}
+h2{font-size:18px;color:#c3a4ff}
+input,textarea{
+ width:100%;padding:13px;margin:7px 0;
+ border-radius:9px;border:1px solid #49365e;
+ background:#0d0a15;color:white;
+}
+button{
+ background:#8052db;color:white;border:0;
+ border-radius:9px;padding:12px 18px;
+ cursor:pointer;font-weight:bold;margin:5px;
+}
+button:hover{background:#a17aff}
+nav{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.page{display:none}.page.active{display:block}
+.stat{
+ display:inline-block;background:#241a38;
+ padding:15px;border-radius:12px;
+ margin:5px;min-width:110px;
+}
+.stat b{display:block;color:#74e5ff;font-size:23px}
+.small{color:#aaa;font-size:12px}
+#result{color:#79e5bc;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">PIXEL LEGENDS</div>
+ <p>ULTIMATE GAME COMPANION</p>
+</header>
+
+<main>
+<section class="hero">
+ <h1>LEVEL UP <span>YOUR GAME</span></h1>
+ <p>كل ما تحتاجه لمساعدتك في Anime Pixel Legends</p>
+</section>
+
+<nav>
+ <button onclick="show('home')">الرئيسية</button>
+ <button onclick="show('profile')">ملفي</button>
+ <button onclick="show('level')">مساعد اللفل</button>
+ <button onclick="show('codes')">الأكواد</button>
+ <button onclick="show('guides')">الأدلة</button>
+ <button onclick="show('notes')">ملاحظاتي</button>
+</nav>
+
+<section id="home" class="page active">
+ <div class="card">
+  <h2>مرحباً بك في Pixel Legends!</h2>
+  <p>مركزك الخاص لتطوير مستواك ومتابعة تقدمك.</p>
+  <div class="stat">مستواك<b id="homeLevel">48</b></div>
+  <div class="stat">هدفك<b id="homeTarget">60</b></div>
+ </div>
+ <div class="card">
+  <h2>ماذا تريد أن تفعل؟</h2>
+  <button onclick="show('level')">📈 تطوير اللفل</button>
+  <button onclick="show('codes')">🎁 الأكواد</button>
+  <button onclick="show('guides')">⚔️ الأدلة</button>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="card">
+  <h2>ملفي الشخصي</h2>
+  <input id="name" placeholder="اسم اللاعب">
+  <input id="levelInput" type="number" placeholder="مستواك الحالي">
+  <input id="targetInput" type="number" placeholder="هدفك القادم">
+  <button onclick="saveProfile()">حفظ البيانات</button>
+ </div>
+</section>
+
+<section id="level" class="page">
+ <div class="card">
+  <h2>Level Planner</h2>
+  <p>احسب كم مستوى باقي للوصول إلى هدفك.</p>
+  <input id="current" type="number" value="48" placeholder="مستواك">
+  <input id="target" type="number" value="60" placeholder="هدفك">
+  <button onclick="calculate()">احسب</button>
+  <h3 id="result"></h3>
+ </div>
+</section>
+
+<section id="codes" class="page">
+ <div class="card">
+  <h2>🎁 Codes Center</h2>
+  <p>سجل الأكواد التي تجدها وتابع حالتها.</p>
+  <input id="code" placeholder="اكتب الكود">
+  <button onclick="addCode()">إضافة</button>
+  <div id="codeList"></div>
+ </div>
+</section>
+
+<section id="guides" class="page">
+ <div class="card">
+  <h2>⚔️ Game Guides</h2>
+  <p>دليل اللعبة</p>
+  <div class="stat">الشخصيات<b>👤</b></div>
+  <div class="stat">القدرات<b>⚡</b></div>
+  <div class="stat">المناطق<b>🗺️</b></div>
+  <div class="stat">العناصر<b>💎</b></div>
+  <p class="small">سيتم إضافة المعلومات المؤكدة لهذه الأقسام.</p>
+ </div>
+</section>
+
+<section id="notes" class="page">
+ <div class="card">
+  <h2>📝 ملاحظاتي</h2>
+  <textarea id="notes" rows="7" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+  <button onclick="saveNotes()">حفظ</button>
+ </div>
+</section>
+</main>
+
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function saveProfile(){
+ localStorage.setItem('player',document.getElementById('name').value);
+ localStorage.setItem('level',document.getElementById('levelInput').value);
+ localStorage.setItem('target',document.getElementById('targetInput').value);
+ update();
+ alert('تم حفظ بياناتك!');
+}
+function update(){
+ let l=localStorage.getItem('level')||48;
+ let t=localStorage.getItem('target')||60;
+ document.getElementById('homeLevel').textContent=l;
+ document.getElementById('homeTarget').textContent=t;
+}
+function calculate(){
+ let l=Number(document.getElementById('current').value);
+ let t=Number(document.getElementById('target').value);
+ if(!l||!t||l<1||t<1){
+ document.getElementById('result').textContent='أدخل أرقاماً صحيحة';
+ return;
+ }
+ document.getElementById('result').textContent=
+ t>l?'باقي '+(t-l)+' مستوى!':'وصلت إلى هدفك! 🏆';
+}
+function addCode(){
+ let c=document.getElementById('code').value.trim();
+ if(!c)return;
+ let codes=JSON.parse(localStorage.getItem('codes')||'[]');
+ codes.push(c);
+ localStorage.setItem('codes',JSON.stringify(codes));
+ document.getElementById('code').value='';
+ renderCodes();
+}
+function renderCodes(){
+ let codes=JSON.parse(localStorage.getItem('codes')||'[]');
+ document.getElementById('codeList').innerHTML='';
+ codes.forEach((c,i)=>{
+ let p=document.createElement('p');
+ p.textContent=c;
+ let b=document.createElement('button');
+ b.textContent='حذف';
+ b.onclick=()=>{
+ codes.splice(i,1);
+ localStorage.setItem('codes',JSON.stringify(codes));
+ renderCodes();
+ };
+ p.appendChild(b);
+ document.getElementById('codeList').appendChild(p);
+ });
+}
+function saveNotes(){
+ localStorage.setItem('notes',document.getElementById('notes').value);
+ alert('تم حفظ ملاحظاتك!');
+}
+update();
+renderCodes();
+document.getElementById('notes').value=localStorage.getItem('notes')||'';
+document.getElementById('name').value=localStorage.getItem('player')||'';
+document.getElementById('levelInput').value=localStorage.getItem('level')||48;
+document.getElementById('targetInput').value=localStorage.getItem('target')||60;
+</script>
+</body>
+</html>
